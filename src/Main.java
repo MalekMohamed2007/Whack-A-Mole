@@ -2,6 +2,8 @@ public class Main
 {
 	public static void main(String[] Args)
 	{
-		new GameController();	
+		new GameController();
+
+		// TheToastedIron was here!!
 	}
 }
