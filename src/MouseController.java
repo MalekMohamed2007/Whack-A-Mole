@@ -1,42 +1,27 @@
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.awt.Point;
+import java.awt.Component;
 
 public class MouseController implements MouseListener
 {
-
 	@Override
-	public void mouseClicked(MouseEvent e) 
+	public void mousePressed(MouseEvent e) 
 	{
+		// assuming it's always the JLayeredPane
+		GridCell clicked = (GridCell) e.getSource();
+		Point p = e.getPoint();
+		Component hit = clicked.getComponentAt(p);
 		
+		if (hit == clicked.whackableSprite) clicked.OnClicked();
 	}
-
 	@Override
-	public void mousePressed(MouseEvent e)
-	{
-		if (e.getSource() instanceof Whackable)
-		{
-			Whackable clicked = (Whackable) e.getSource();
-
-			clicked.ifClicked();
-		}
-	}
-
+	public void mouseClicked(MouseEvent e) {}
 	@Override
-	public void mouseReleased(MouseEvent e) 
-	{
-		
-	}
-
+	public void mouseReleased(MouseEvent e) {}
 	@Override
-	public void mouseEntered(MouseEvent e) 
-	{
-		
-	}
-
+	public void mouseEntered(MouseEvent e) {}
 	@Override
-	public void mouseExited(MouseEvent e) 
-	{
-			
-	}
-
+	public void mouseExited(MouseEvent e) {}
+	
 }
